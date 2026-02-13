@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gửi na</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:linear-gradient(135deg,#e6f4ff,#ffffff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    width:100%;
+    max-width:650px;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+h1{
+    text-align:center;
+    font-family:'Dancing Script',cursive;
+    font-size:40px;
+    color:#2b7a9a;
+}
+
+.letter{
+    margin-top:25px;
+    font-family:'Dancing Script',cursive;
+    font-size:22px;
+    line-height:1.7;
+    white-space:pre-line;
+    color:#333;
+}
+
+.cursor{
+    display:inline-block;
+    width:2px;
+    background:#2b7a9a;
+    margin-left:4px;
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    0%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:1;}
+}
+
+.button-wrap{
+    text-align:center;
+    margin-top:30px;
+}
+
+button{
+    padding:10px 22px;
+    border:none;
+    border-radius:8px;
+    background:#2b7a9a;
+    color:white;
+    font-size:14px;
+}
+
+.hidden{
+    display:none;
+}
+
+@media(max-width:480px){
+    h1{font-size:32px;}
+    .letter{font-size:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Gửi na 💙</h1>
+    <div id="letter" class="letter"></div>
+    <div class="button-wrap">
+        <button onclick="showConfetti()">Bấm vào đây nè</button>
+    </div>
+</div>
+
+<script>
+const text = `14/2 năm nay chắc chno ai cũng bận mua quà, yêu đương, còn tớ thì chắc bận... làm cái này cho cậu :)).
+
+Tớ biết hôm nay là Valentine, và không muốn nó trôi qua như một ngày bình thường với cậu sợ cậu giận dữ.
+
+Tớ biết bọn mình không phải là người yêu hay như này như kia nhưng cũng không phải hai người xa lạ hay bthuong rì. 
+Tớ nghĩ hai đứa là chọn đồng hành và hiểu cho nhau giúp đỡ chứ khong làm khó nhau thoii.
+
+Tớ biết là đôi lúc bạn nhìn người khác dc công khai, tặng quà bạn cũng sẽ chạnh lòng, tớ xin lỗi rất nhiều vì kh thể đáp ứng dcc. 
+Tớ chỉ bt học để tốt cho tương lai sau này có tiền mới thích làm gì thì làm dc thoi. 
+Tớ sợ tớ sẽ làm ảnh hưởng cậu nhieuu nen tớ vẫn cố gắng mà.
+
+Dù chưa gọi tên mối quan hệ này là gì nhưng tớ thật sự cảm ơn cậu vì vẫn ở đây mặc dù tớ kh dc có hoàn hảo và tốt cho lắm...
+
+Tớ thấy cũng vui vì những lần học bài, nch một chút :), những câu chuyện không đầu không cuối, và cả những lần im lặng mà vẫn hiểu nhau.
+
+Điều quan trọng cuối mà tớ muốn nói na là nếu sau này tớ đủ trưởng thành và đủ tiền, đủ mọi thứ thì tớ muốn lúc đó tớ có thể bước về phía na một cách đàng hoàng chứ éo ph như baayh :(.
+
+Còn bây giờ, tớ chỉ mong vẫn được đồng hành cùng na – theo cách tụi mình thấy thoải mái nhất 
+(chứ tớ k muốn cậu bị stress khi liên quan dính líu tớ rou bị cô Hoạt mắng đâu :(( ).
+
+Xin lỗi vì khong cho cậu dc điều rì nhưng tớ muốn na biet là tớ rõ ràng và có sự nghiêm túc nha broo.`;
+
+let i = 0;
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    } else {
+        document.getElementById("letter").innerHTML += '<span class="cursor"></span>';
+    }
+}
+
+typeWriter();
+
+function showConfetti(){
+    confetti({
+        particleCount:100,
+        spread:70,
+        colors:['#2b7a9a','#5dade2','#aed6f1']
+    });
+}
+</script>
+
+</body>
+</html>
